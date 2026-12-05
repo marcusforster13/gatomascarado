@@ -1,0 +1,5 @@
+{
+  "headers": [
+    { "source": "/midia/(.*)", "headers": [ { "key": "Access-Control-Allow-Origin", "value": "*" } ] }
+  ]
+}
