@@ -59,19 +59,17 @@ input,select{width:100%;font:16px Nunito,sans-serif;padding:11px 12px;border-rad
 .btn:hover{background:var(--acc);color:#fff}
 .btn.alt{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
 #mp{background:#009ee3;color:#fff}
+#mp:disabled{opacity:.6;cursor:wait}
+.sum{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;margin:20px 0 0;padding-top:14px;border-top:1px dashed var(--line)}
+.sum dt{color:var(--soft)}
+.sum dd{margin:0;font-weight:700;text-align:right;white-space:nowrap}
+.sum .t{font:700 26px Fredoka,sans-serif;color:var(--ink);margin-top:6px}
+#form h3{margin-bottom:2px}
 #mp:hover{background:#007eb5}
 .or{display:flex;align-items:center;gap:12px;color:var(--soft);font-weight:700;margin:22px 0 4px}
 .or::before,.or::after{content:"";flex:1;border-top:1px solid var(--line)}
 button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .err{color:var(--acc);font-weight:700;font-size:14px;min-height:1.4em;margin:8px 0 0}
-.pay{display:none}
-.pay.on{display:block}
-.steps{margin:14px 0;padding-left:1.3em}
-.steps li{margin:8px 0}
-.pix{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:var(--bg);border:1.5px dashed var(--line);border-radius:14px;padding:12px}
-.pix code{flex:1 1 12em;font:700 17px/1.3 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
-.pix button{min-height:44px;padding:8px 16px;border-radius:999px;border:0;background:var(--pla);color:var(--on);font:800 15px Nunito,sans-serif;cursor:pointer}
-.okmsg{color:var(--ok);font-weight:800}
 .note{font-size:13px;color:var(--soft);margin-top:10px}
 .how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
 .how div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
@@ -113,37 +111,37 @@ footer a{color:#ffb07a}
         <dt>Prazo</dt><dd>2 a 3 dias úteis para produzir</dd>
       </dl>
 
-      <a class="btn" id="mp" href="https://mpago.la/1T9ya9g" target="_blank" rel="noopener">Comprar com cartão em até 18x</a>
-      <p class="note">Pagamento seguro pelo Mercado Pago: cartão, Pix ou boleto, 1 unidade por pagamento. Depois de pagar, <a id="zapMp" href="#">mande seu nome e CEP no WhatsApp</a> para combinarmos a entrega.</p>
-      <p class="or"><span>ou pague direto no Pix</span></p>
-
       <form id="form" novalidate>
+        <h3>Comprar</h3>
         <div class="row">
-          <div><label for="nome">Seu nome</label><input id="nome" autocomplete="name" placeholder="Ex.: Ana Souza"></div>
           <div><label>Quantidade</label><div class="qty"><button type="button" id="menos" aria-label="Menos um">−</button><output id="q">1</output><button type="button" id="mais" aria-label="Mais um">+</button></div></div>
+          <div><label for="cep">CEP</label><input id="cep" inputmode="numeric" autocomplete="postal-code" placeholder="00000-000" required></div>
+        </div>
+        <p class="note" id="cepMsg"></p>
+        <label for="rua">Rua</label><input id="rua" autocomplete="address-line1" required>
+        <div class="row">
+          <div><label for="num">Número</label><input id="num" inputmode="numeric" required></div>
+          <div><label for="comp">Complemento</label><input id="comp" autocomplete="address-line2" placeholder="Opcional"></div>
         </div>
         <div class="row">
-          <div><label for="cep">CEP</label><input id="cep" inputmode="numeric" autocomplete="postal-code" placeholder="00000-000"></div>
-          <div><label for="ent">Entrega</label><select id="ent"><option>Envio pelos Correios</option><option>Retirar com o vendedor</option></select></div>
+          <div><label for="bairro">Bairro</label><input id="bairro" required></div>
+          <div><label for="cidade">Cidade / UF</label><input id="cidade" autocomplete="address-level2" required></div>
         </div>
-        <div class="total"><span>Total <small id="fr">(frete à parte)</small></span><b id="tot"></b></div>
+        <input type="hidden" id="uf">
+        <label for="nome">Nome completo</label><input id="nome" autocomplete="name" required>
+        <div class="row">
+          <div><label for="email">E-mail</label><input id="email" type="email" autocomplete="email" required></div>
+          <div><label for="tel">Celular</label><input id="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="(21) 90000-0000" required></div>
+        </div>
+        <dl class="sum">
+          <dt>Produto</dt><dd id="sProd"></dd>
+          <dt>Frete <small id="sReg"></small></dt><dd id="sFrete">informe o CEP</dd>
+          <dt class="t">Total</dt><dd class="t" id="tot"></dd>
+        </dl>
         <p class="err" id="err" role="alert"></p>
-        <button class="btn" type="submit">Comprar com Pix</button>
+        <button class="btn" id="mp" type="submit">Pagar com Mercado Pago</button>
+        <p class="note">Cartão em até 18x, Pix ou boleto. Você é levado ao Mercado Pago para pagar com segurança. Assim que o pagamento é aprovado, o pedido entra em produção e você recebe o código de rastreio por e-mail.</p>
       </form>
-
-      <div class="pay" id="pay" aria-live="polite">
-        <h3 style="margin-top:20px">Pedido pronto! Falta só pagar</h3>
-        <ol class="steps">
-          <li>Pague <b id="payTot"></b> por Pix, com a chave abaixo.</li>
-          <li>Toque em “Enviar pedido e comprovante” e mande o comprovante na conversa.</li>
-          <li>Confirmamos o pagamento, combinamos o frete e começamos a imprimir.</li>
-        </ol>
-        <div class="pix"><code id="pixKey"></code><button type="button" id="copy">Copiar chave</button></div>
-        <p class="note" id="pixName"></p>
-        <p class="okmsg" id="copied" aria-live="polite"></p>
-        <a class="btn" id="zap" href="#">Enviar pedido e comprovante no WhatsApp</a>
-        <button class="btn alt" type="button" id="back">Voltar e mudar o pedido</button>
-      </div>
     </div>
   </div>
 </main>
@@ -152,8 +150,8 @@ footer a{color:#ffb07a}
   <div class="wrap">
     <h2>Como funciona a compra</h2>
     <div class="how">
-      <div><b>1</b>Pague no cartão em até 18x pelo Mercado Pago, ou monte o pedido e pague direto no Pix.</div>
-      <div><b>2</b>Mande seu nome e CEP (ou o comprovante do Pix) no WhatsApp para combinarmos o frete.</div>
+      <div><b>1</b>Coloque o CEP, o endereço e seus dados. O frete é calculado na hora.</div>
+      <div><b>2</b>Pague pelo Mercado Pago: cartão em até 18x, Pix ou boleto.</div>
       <div><b>3</b>A máscara é impressa, conferida e enviada. Você recebe o código de rastreio.</div>
     </div>
   </div>
@@ -164,7 +162,7 @@ footer a{color:#ffb07a}
     <h2>Dúvidas</h2>
     <details open><summary>Serve no meu gato?</summary><p>É um tamanho único, com abertura interna para gatos adultos de porte médio. Se o seu gato for muito pequeno ou muito grande, chame no WhatsApp antes de comprar.</p></details>
     <details><summary>É seguro?</summary><p>A peça é leve e tem as bordas lixadas. Use só por alguns minutos, para fotos e brincadeiras, sempre com alguém olhando. Se o gato estranhar, tire na hora.</p></details>
-    <details><summary>Quanto é o frete?</summary><p>Depende do seu CEP. Calculamos pelo WhatsApp junto com a confirmação do pagamento.</p></details>
+    <details><summary>Quanto é o frete?</summary><p>É calculado pelo seu estado assim que você digita o CEP: R$ 18 no RJ, R$ 25 em SP, MG e ES, R$ 32 no Sul e Centro-Oeste e R$ 40 no Norte e Nordeste. Envio pelos Correios.</p></details>
   </div>
 </section>
 
@@ -179,61 +177,70 @@ footer a{color:#ffb07a}
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
 <script>
 {
-/* ---- dados da loja: troque aqui ---- */
-const LOJA = {
-  zap: '5521971747120',
-  preco: 49.90,
-  pix: '12094262774', // chave Pix
-  pixNome: ''         // nome que aparece no Pix
-};
+/* ---- dados da loja (o preço e o frete valem de verdade no servidor: api/checkout.js) ---- */
+const LOJA = { zap: '5521971747120', preco: 49.90 };
+const FRETE = { RJ: 18, SP: 25, MG: 25, ES: 25, PR: 32, SC: 32, RS: 32, MS: 32, MT: 32, GO: 32, DF: 32 };
+const freteUF = uf => uf ? (FRETE[uf] ?? 40) : null;
 const $ = s => document.querySelector(s);
 const brl = v => v.toLocaleString('pt-BR', {style:'currency', currency:'BRL'});
 let q = 1;
-const total = () => LOJA.preco * q;
-function upd(){ $('#q').textContent = q; $('#tot').textContent = brl(total()); }
-$('#price').textContent = brl(LOJA.preco);
+function upd(){
+  const f = freteUF($('#uf').value);
+  $('#q').textContent = q;
+  $('#price').textContent = brl(LOJA.preco);
+  $('#sProd').textContent = `${q} × ${brl(LOJA.preco)}`;
+  $('#sFrete').textContent = f == null ? 'informe o CEP' : brl(f);
+  $('#sReg').textContent = $('#uf').value ? `(${$('#uf').value})` : '';
+  $('#tot').textContent = brl(LOJA.preco * q + (f || 0));
+}
 $('#mais').addEventListener('click', () => { q = Math.min(10, q + 1); upd(); });
 $('#menos').addEventListener('click', () => { q = Math.max(1, q - 1); upd(); });
-$('#cep').addEventListener('input', e => { let d = e.target.value.replace(/\D/g, '').slice(0, 8); e.target.value = d.length > 5 ? d.slice(0,5) + '-' + d.slice(5) : d; });
-$('#ent').addEventListener('change', () => { $('#fr').textContent = $('#ent').selectedIndex ? '(sem frete)' : '(frete à parte)'; });
+let lastCep = '';
+$('#cep').addEventListener('input', async e => {
+  const d = e.target.value.replace(/\D/g, '').slice(0, 8);
+  e.target.value = d.length > 5 ? d.slice(0,5) + '-' + d.slice(5) : d;
+  if (d.length !== 8 || d === lastCep) return;
+  lastCep = d; $('#cepMsg').textContent = 'Buscando endereço…';
+  try {
+    const r = await fetch(`https://viacep.com.br/ws/${d}/json/`);
+    const j = await r.json();
+    if (j.erro) throw 0;
+    $('#rua').value = j.logradouro || ''; $('#bairro').value = j.bairro || '';
+    $('#cidade').value = `${j.localidade} / ${j.uf}`; $('#uf').value = j.uf;
+    $('#cepMsg').textContent = '';
+    (j.logradouro ? $('#num') : $('#rua')).focus();
+  } catch { $('#uf').value = ''; $('#cepMsg').textContent = 'CEP não encontrado. Confira os números.'; }
+  upd();
+});
+$('#tel').addEventListener('input', e => {
+  const d = e.target.value.replace(/\D/g, '').slice(0, 11);
+  e.target.value = d.length > 6 ? `(${d.slice(0,2)}) ${d.slice(2,7)}-${d.slice(7)}` : d.length > 2 ? `(${d.slice(0,2)}) ${d.slice(2)}` : d;
+});
 upd();
 
-function msg(){
-  const ent = $('#ent').value;
-  return [
-    'Olá! Quero comprar o capacete de gato com orelhas:',
-    `• Quantidade: ${q}`,
-    `• Total: ${brl(total())}${ent.startsWith('Envio') ? ' + frete' : ''}`,
-    `• Nome: ${$('#nome').value.trim()}`,
-    `• CEP: ${$('#cep').value.trim()}`,
-    `• Entrega: ${ent}`,
-    'Vou mandar o comprovante do Pix aqui.'
-  ].join('\n');
-}
-$('#form').addEventListener('submit', e => {
+$('#form').addEventListener('submit', async e => {
   e.preventDefault();
-  const nome = $('#nome').value.trim(), cep = $('#cep').value.replace(/\D/g, '');
-  const ret = $('#ent').selectedIndex === 1;
-  if (nome.length < 2) { $('#err').textContent = 'Coloque seu nome.'; $('#nome').focus(); return; }
-  if (!ret && cep.length !== 8) { $('#err').textContent = 'Coloque um CEP com 8 números.'; $('#cep').focus(); return; }
+  const v = id => $('#' + id).value.trim();
+  const need = [['cep','CEP'],['rua','rua'],['num','número'],['bairro','bairro'],['cidade','cidade'],['nome','nome completo'],['email','e-mail'],['tel','celular']];
+  for (const [id, nome] of need) if (!v(id)) { $('#err').textContent = `Preencha o campo ${nome}.`; $('#' + id).focus(); return; }
+  if (!v('uf')) { $('#err').textContent = 'Confira o CEP: não achamos esse endereço.'; $('#cep').focus(); return; }
+  if (!/^\S+@\S+\.\S+$/.test(v('email'))) { $('#err').textContent = 'Confira o e-mail.'; $('#email').focus(); return; }
+  if (v('tel').replace(/\D/g, '').length < 10) { $('#err').textContent = 'Confira o celular com DDD.'; $('#tel').focus(); return; }
   $('#err').textContent = '';
-  $('#payTot').textContent = brl(total()) + (ret ? '' : ' + frete (combinado no WhatsApp)');
-  $('#pixKey').textContent = LOJA.pix || 'A chave Pix é enviada no WhatsApp';
-  $('#copy').hidden = !LOJA.pix;
-  $('#pixName').textContent = LOJA.pixNome ? 'Em nome de ' + LOJA.pixNome : '';
-  $('#zap').href = `https://wa.me/${LOJA.zap}?text=${encodeURIComponent(msg())}`;
-  $('#form').style.display = 'none';
-  $('#pay').classList.add('on');
-  $('#pay').scrollIntoView({behavior:'smooth', block:'nearest'});
-});
-$('#back').addEventListener('click', () => { $('#pay').classList.remove('on'); $('#form').style.display = ''; $('#copied').textContent = ''; });
-$('#copy').addEventListener('click', async () => {
-  try { await navigator.clipboard.writeText(LOJA.pix); $('#copied').textContent = 'Chave copiada!'; }
-  catch { $('#copied').textContent = 'Não deu para copiar: selecione a chave e copie.'; }
+  const b = $('#mp'); b.disabled = true; b.textContent = 'Abrindo o Mercado Pago…';
+  try {
+    const r = await fetch('/api/checkout', { method: 'POST', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({ q, cep: v('cep'), rua: v('rua'), num: v('num'), comp: v('comp'), bairro: v('bairro'), cidade: v('cidade'), uf: v('uf'), nome: v('nome'), email: v('email'), tel: v('tel') }) });
+    const j = await r.json();
+    if (!r.ok || !j.url) throw new Error(j.error || 'erro');
+    location.href = j.url;
+  } catch (err) {
+    $('#err').textContent = 'Não foi possível abrir o pagamento agora. Tente de novo em instantes.';
+    b.disabled = false; b.textContent = 'Pagar com Mercado Pago';
+  }
 });
 $('#numTxt').textContent = LOJA.zap.replace(/^55(\d{2})(\d{5})(\d{4})$/, '($1) $2-$3');
 $('#zap2').href = `https://wa.me/${LOJA.zap}`;
-$('#zapMp').href = `https://wa.me/${LOJA.zap}?text=${encodeURIComponent('Olá! Paguei o capacete de gato pelo Mercado Pago.\n• Nome: \n• CEP: ')}`;
 
 /* ---- visualizador 3D ---- */
 const stage = $('#stage');
