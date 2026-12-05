@@ -48,7 +48,8 @@ module.exports = async (req, res) => {
     metadata: { pedido, ...d, uf, cep: cepFmt, tel, quantidade: q, frete },
     statement_descriptor: 'GATOMASCARADO',
     back_urls: { success: `${base}/obrigado.html`, pending: `${base}/obrigado.html`, failure: `${base}/#comprar` },
-    auto_return: 'approved'
+    auto_return: 'approved',
+    notification_url: `${base}/api/webhook`
   };
 
   try {
