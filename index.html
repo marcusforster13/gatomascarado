@@ -3,113 +3,169 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Loja Gato Mascarado</title>
+<title>Gato Mascarado · Capacete de gato impresso em 3D</title>
+<meta name="description" content="Capacete de gato com orelhas, impresso em 3D em PLA preto fosco. R$ 49,90, em até 18x. Envio para todo o Brasil.">
+<meta name="theme-color" content="#0c0a0d">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE everyday shop: one product, buy it in a minute
-   IDEA a product page where the printed piece itself turns on a stand
-   PICTURE the real STL of the mask, rotating, drag to turn
-   COLOUR warm white ground, matte black piece and buttons, orange accent
-   TYPE Fredoka display + Nunito text
-   LAYOUT laptop: 3D viewer left (wide), buy panel right; phone: title, viewer, buy panel */
-:root{color-scheme:light dark;--bg:light-dark(#fbf7f4,#141214);--stage:light-dark(#efe7e1,#221d22);--ink:light-dark(#18141a,#f6efea);--soft:light-dark(#5e5458,#c4b8b6);--card:light-dark(#ffffff,#1d191d);--line:light-dark(#e6dad2,#3a3238);--pla:light-dark(#151316,#f6efea);--on:light-dark(#fff,#151316);--acc:light-dark(#d4520c,#ff9a52);--ok:light-dark(#1f7a44,#5fd08f)}
-:root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark}
+/* VOICE a little mischievous, a lot of confidence: one object, shown like a hero prop
+   IDEA a night stage: the black mask turns under a spotlight, cat-eye amber is the only colour
+   TYPE Bricolage Grotesque (display, tight, heavy) + Manrope (text)
+   LAYOUT laptop: huge headline across, viewer left, buy card right; phone: headline, viewer, card */
+:root{color-scheme:dark;--bg:#0c0a0d;--bg2:#141115;--card:#18141a;--line:#2e2730;--ink:#f7f1ec;--soft:#b5a9a6;--dim:#7d7275;--eye:#ffb31a;--eye2:#ff7a1a;--mp:#009ee3}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
-h1{font-size:clamp(32px,4.4vw,48px);font-weight:700}
-h2{font-size:clamp(26px,3.4vw,36px);font-weight:600}
-h3{font-size:20px;font-weight:600}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.disp{font-family:"Bricolage Grotesque",Manrope,sans-serif;letter-spacing:-.035em;line-height:.95;margin:0;text-wrap:balance}
 a{color:inherit}
-nav{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between;padding:14px max(5vw,16px);border-bottom:1px solid var(--line)}
-.logo{font:700 22px Fredoka,sans-serif;text-decoration:none}
-.links{display:flex;flex-wrap:wrap;gap:4px 18px}
-.links a{text-decoration:none;font-weight:600;padding:8px 0}
-.links a:hover{color:var(--acc)}
-.band{padding-block:clamp(24px,4vw,56px);padding-inline:max(5vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
-.main{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,3vw,40px);align-items:start}
-.stage{position:relative;background:radial-gradient(circle at 50% 40%,color-mix(in srgb,var(--stage) 60%,var(--bg)),var(--stage));border-radius:24px;aspect-ratio:1/1;max-height:720px;width:100%;overflow:hidden;touch-action:none;cursor:grab}
+::selection{background:var(--eye);color:#000}
+button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--eye);outline-offset:2px}
+
+nav{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between;padding:14px max(5vw,16px);background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
+.logo{display:flex;align-items:center;gap:10px;font:800 21px "Bricolage Grotesque",sans-serif;letter-spacing:-.03em;text-decoration:none}
+.logo svg{width:30px;height:30px}
+.links{display:flex;flex-wrap:wrap;gap:4px 22px;font-weight:700;font-size:15px}
+.links a{text-decoration:none;padding:8px 0;color:var(--soft)}
+.links a:hover{color:var(--eye)}
+.links .cta{color:#000;background:var(--eye);padding:8px 16px;border-radius:999px}
+.links .cta:hover{color:#000;background:#ffc94d}
+
+.band{padding-block:clamp(28px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1280px;margin:0 auto}
+
+/* hero */
+.hero{padding-bottom:0}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--eye)}
+.kicker::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--eye);box-shadow:0 0 12px var(--eye)}
+.hero h1{font-size:clamp(52px,10.5vw,148px);font-weight:800;margin:14px 0 0;max-width:12ch}
+.hero h1 em{font-style:normal;color:transparent;-webkit-text-stroke:2px var(--ink)}
+.hero h1 span{color:var(--eye)}
+
+.main{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,3vw,40px);align-items:start;margin-top:clamp(20px,3vw,40px)}
+.stage{position:relative;border-radius:28px;aspect-ratio:1/1;max-height:760px;width:100%;overflow:hidden;touch-action:none;cursor:grab;
+  background:radial-gradient(60% 55% at 50% 42%,#3a2a20 0%,#1c1517 45%,#0e0b0e 100%);border:1px solid var(--line)}
+.stage::after{content:"";position:absolute;left:18%;right:18%;bottom:9%;height:10%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.75),transparent);pointer-events:none}
 .stage:active{cursor:grabbing}
-.stage canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block}
-.load{position:absolute;inset:0;display:grid;place-content:center;gap:10px;text-align:center;color:var(--soft);font-weight:700}
-.load .track{width:200px;height:8px;border-radius:4px;background:var(--line);overflow:hidden}
-.load .track i{display:block;height:100%;width:0;background:var(--acc)}
-.hint{position:absolute;left:16px;bottom:14px;font-size:13px;color:var(--soft);background:color-mix(in srgb,var(--bg) 80%,transparent);padding:4px 10px;border-radius:999px}
-.spin{position:absolute;right:12px;bottom:10px;min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 14px Nunito,sans-serif;cursor:pointer}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,3vw,32px)}
-.price{font:700 clamp(36px,5vw,48px) Fredoka,sans-serif;white-space:nowrap;margin:14px 0 4px}
+.stage canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block;z-index:1}
+.load{position:absolute;inset:0;z-index:2;display:grid;place-content:center;gap:12px;text-align:center;color:var(--soft);font-weight:700}
+.load .track{width:200px;height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.load .track i{display:block;height:100%;width:0;background:var(--eye)}
+.tag3d{position:absolute;z-index:2;left:18px;top:18px;font:800 12px Manrope,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);border:1px solid var(--line);background:rgba(12,10,13,.6);padding:6px 12px;border-radius:999px}
+.hint{position:absolute;z-index:2;left:18px;bottom:16px;font-size:13px;color:var(--soft)}
+.spin{position:absolute;z-index:2;right:14px;bottom:12px;min-height:40px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:rgba(24,20,26,.85);color:var(--ink);font:700 14px Manrope,sans-serif;cursor:pointer}
+.spin:hover{border-color:var(--eye);color:var(--eye)}
+
+.panel{position:sticky;top:84px;background:linear-gradient(180deg,#1b161d,var(--card));border:1px solid var(--line);border-radius:28px;padding:clamp(22px,3vw,34px);box-shadow:0 30px 80px -40px rgba(255,140,30,.25)}
+.panel h2{font-size:clamp(28px,3vw,38px);font-weight:800}
 .lead{color:var(--soft);margin:12px 0 0}
-.specs{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;margin:18px 0;padding:14px 0;border-block:1px solid var(--line)}
-.specs dt{color:var(--soft)}
-.specs dd{margin:0;font-weight:700}
-.dot{display:inline-block;width:14px;height:14px;border-radius:50%;background:#151316;border:1px solid #888;vertical-align:-2px;margin-right:6px}
-label{display:block;font-weight:700;margin:14px 0 6px}
-input,select{width:100%;font:16px Nunito,sans-serif;padding:11px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+.pricebox{display:flex;align-items:flex-end;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;margin:20px 0 6px}
+.price{font:800 clamp(46px,5.5vw,64px)/.9 "Bricolage Grotesque",sans-serif;letter-spacing:-.04em;white-space:nowrap}
+.parc{font-weight:700;color:var(--eye);text-align:right;line-height:1.3}
+.parc small{display:block;color:var(--dim);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px;padding:0;list-style:none}
+.chips li{font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px;background:#221c24;border:1px solid var(--line);color:var(--soft)}
+.chips li b{color:var(--ink)}
+
+#form{margin-top:18px;padding-top:18px;border-top:1px solid var(--line)}
+#form h3{font-size:22px;font-weight:800}
+label{display:block;font-weight:700;font-size:14px;color:var(--soft);margin:14px 0 6px}
+input{width:100%;font:16px Manrope,sans-serif;padding:12px 14px;border-radius:14px;border:1.5px solid var(--line);background:#0f0c10;color:var(--ink);min-height:48px;transition:border-color .15s}
+input:hover{border-color:#4a3f4c}
+input:focus{border-color:var(--eye);outline:none;box-shadow:0 0 0 4px rgba(255,179,26,.15)}
+input::placeholder{color:#5f5560}
 .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
-.qty{display:flex;align-items:center;gap:8px}
-.qty button{width:44px;height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:700 20px Fredoka,sans-serif;cursor:pointer}
-.qty output{min-width:2ch;text-align:center;font:600 22px Fredoka,sans-serif}
-.total{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:18px}
-.total b{font:700 30px Fredoka,sans-serif;white-space:nowrap}
-.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:52px;margin-top:14px;padding:12px 20px;border-radius:999px;background:var(--pla);color:var(--on);font:800 17px Nunito,sans-serif;text-decoration:none;border:0;cursor:pointer}
-.btn:hover{background:var(--acc);color:#fff}
-.btn.alt{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
-#mp{background:#009ee3;color:#fff}
-#mp:disabled{opacity:.6;cursor:wait}
-.sum{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;margin:20px 0 0;padding-top:14px;border-top:1px dashed var(--line)}
+.qty{display:flex;align-items:center;gap:6px;background:#0f0c10;border:1.5px solid var(--line);border-radius:14px;padding:3px;width:max-content}
+.qty button{width:40px;height:40px;border-radius:11px;border:0;background:#221c24;color:var(--ink);font:700 20px Manrope,sans-serif;cursor:pointer}
+.qty button:hover{background:var(--eye);color:#000}
+.qty output{min-width:3ch;text-align:center;font:800 20px "Bricolage Grotesque",sans-serif}
+.sum{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;margin:22px 0 0;padding:16px 18px;border-radius:18px;background:#0f0c10;border:1px solid var(--line)}
 .sum dt{color:var(--soft)}
 .sum dd{margin:0;font-weight:700;text-align:right;white-space:nowrap}
-.sum .t{font:700 26px Fredoka,sans-serif;color:var(--ink);margin-top:6px}
-#form h3{margin-bottom:2px}
-#mp:hover{background:#007eb5}
-.or{display:flex;align-items:center;gap:12px;color:var(--soft);font-weight:700;margin:22px 0 4px}
-.or::before,.or::after{content:"";flex:1;border-top:1px solid var(--line)}
-button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-.err{color:var(--acc);font-weight:700;font-size:14px;min-height:1.4em;margin:8px 0 0}
-.note{font-size:13px;color:var(--soft);margin-top:10px}
-.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
-.how div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
-.how b{display:block;font:700 32px Fredoka,sans-serif;color:var(--acc)}
-details{border-bottom:1px solid var(--line);padding:14px 0}
-summary{font-weight:800;cursor:pointer}
-.faq{max-width:760px}
-footer{background:#151316;color:#efe6e1}
-footer .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:24px}
-footer a{color:#ffb07a}
-@media(max-width:860px){.main{grid-template-columns:minmax(0,1fr)}.stage{aspect-ratio:4/3}.how{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:420px){.row{grid-template-columns:minmax(0,1fr)}.stage{aspect-ratio:1/1}}
+.sum .t{font:800 28px "Bricolage Grotesque",sans-serif;letter-spacing:-.03em;color:var(--ink);margin-top:6px;padding-top:10px;border-top:1px dashed var(--line)}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:58px;margin-top:14px;padding:14px 22px;border-radius:999px;border:0;cursor:pointer;font:800 17px Manrope,sans-serif;text-decoration:none;transition:transform .15s,box-shadow .15s,background .15s}
+#mp{background:linear-gradient(180deg,#ffc23d,var(--eye));color:#120d05;box-shadow:0 10px 30px -10px rgba(255,170,30,.7)}
+#mp:hover{transform:translateY(-1px);box-shadow:0 16px 40px -12px rgba(255,170,30,.85)}
+#mp:disabled{opacity:.6;cursor:wait;transform:none}
+.safe{display:flex;align-items:center;justify-content:center;gap:8px;font-size:13px;color:var(--dim);margin-top:12px;text-align:center}
+.err{color:#ff8a5c;font-weight:700;font-size:14px;min-height:1.4em;margin:10px 0 0}
+.note{font-size:13px;color:var(--dim);margin:6px 0 0}
+
+/* marquee */
+.marq{overflow:hidden;border-block:1px solid var(--line);background:var(--eye);color:#120d05;margin-top:clamp(40px,6vw,80px)}
+.marq div{display:flex;gap:40px;width:max-content;padding:14px 0;font:800 clamp(20px,2.6vw,30px) "Bricolage Grotesque",sans-serif;letter-spacing:-.02em;white-space:nowrap;animation:roll 28s linear infinite}
+.marq span::after{content:"✦";margin-left:40px}
+@keyframes roll{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.marq div{animation:none}html{scroll-behavior:auto}}
+
+/* steps */
+.sec-h{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.sec-h h2{font-size:clamp(40px,6vw,80px);font-weight:800;max-width:14ch}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:clamp(24px,3vw,40px);padding:0;list-style:none;counter-reset:s}
+.how li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:28px 24px 26px;overflow:hidden}
+.how li::before{counter-increment:s;content:"0" counter(s);display:block;font:800 64px/.9 "Bricolage Grotesque",sans-serif;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1.5px var(--eye);margin-bottom:18px}
+.how h3{font-size:24px;font-weight:800;margin-bottom:8px}
+.how p{margin:0;color:var(--soft)}
+
+/* faq */
+.faqgrid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(20px,4vw,64px)}
+.faqgrid h2{font-size:clamp(40px,6vw,80px);font-weight:800}
+.faqgrid .side p{color:var(--soft)}
+details{border-bottom:1px solid var(--line);padding:6px 0}
+summary{list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center;font:700 clamp(19px,2vw,23px) "Bricolage Grotesque",sans-serif;letter-spacing:-.02em;cursor:pointer;padding:16px 0}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);font:500 22px Manrope,sans-serif;color:var(--eye);transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin:0 0 18px;color:var(--soft);max-width:60ch}
+
+footer{border-top:1px solid var(--line);background:#09080a}
+.foot{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+.foot .big{font-size:clamp(40px,7vw,96px);font-weight:800;line-height:.9}
+.foot .big span{color:var(--eye)}
+.foot h3{font:800 13px Manrope,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:10px}
+.foot p{margin:0;color:var(--soft)}
+.zap{display:inline-flex;align-items:center;gap:8px;margin-top:10px;padding:10px 16px;border-radius:999px;border:1px solid var(--line);text-decoration:none;font-weight:800;color:var(--ink)}
+.zap:hover{border-color:#25d366;color:#25d366}
+.copy{margin-top:40px;color:var(--dim);font-size:13px}
+
+@media(max-width:900px){.main,.faqgrid,.foot{grid-template-columns:minmax(0,1fr)}.panel{position:static}.stage{aspect-ratio:4/3}.how{grid-template-columns:minmax(0,1fr)}.links a:not(.cta){display:none}}
+@media(max-width:520px){.hint{display:none}}
+@media(max-width:440px){.row{grid-template-columns:minmax(0,1fr)}.stage{aspect-ratio:1/1}.hero h1 em{-webkit-text-stroke-width:1.5px}}
 </style>
 </head>
 <body>
 <nav aria-label="Principal">
-  <a class="logo" href="#comprar">Gato Mascarado</a>
-  <div class="links"><a href="#comprar">Comprar</a><a href="#como">Como funciona</a><a href="#duvidas">Dúvidas</a><a href="#contato">Contato</a></div>
+  <a class="logo" href="#topo"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 6l7 6h10l7-6v14a10 10 0 0 1-10 10h-4A10 10 0 0 1 4 20z" fill="#f7f1ec"/><path d="M8 17c2-2 5-2 7 0-2 2-5 2-7 0zm9 0c2-2 5-2 7 0-2 2-5 2-7 0z" fill="#ffb31a"/></svg>Gato Mascarado</a>
+  <div class="links"><a href="#como">Como funciona</a><a href="#duvidas">Dúvidas</a><a href="#contato">Contato</a><a class="cta" href="#comprar">Comprar</a></div>
 </nav>
 
-<main class="band" id="comprar">
+<header class="band hero" id="topo">
+  <div class="wrap">
+    <span class="kicker">Impresso em 3D · feito sob encomenda</span>
+    <h1>Todo gato tem uma <em>identidade</em> <span>secreta.</span></h1>
+  </div>
+</header>
+
+<main class="band" id="comprar" style="padding-top:0">
   <div class="wrap main">
-    <div>
-      <div class="stage" id="stage" aria-label="Modelo 3D da máscara girando. Arraste para girar.">
-        <div class="load" id="load"><span id="loadTxt">Carregando modelo 3D…</span><span class="track"><i id="bar"></i></span></div>
-        <span class="hint">Arraste para girar · role para aproximar</span>
-        <button class="spin" id="spin" type="button" aria-pressed="true">Pausar giro</button>
-      </div>
+    <div class="stage" id="stage" aria-label="Modelo 3D da máscara girando. Arraste para girar.">
+      <div class="load" id="load"><span id="loadTxt">Carregando modelo 3D…</span><span class="track"><i id="bar"></i></span></div>
+      <span class="tag3d">Modelo 3D real · 360°</span>
+      <span class="hint">Arraste para girar · role para aproximar</span>
+      <button class="spin" id="spin" type="button" aria-pressed="true">Pausar giro</button>
     </div>
 
     <div class="panel">
-      <h1>Capacete de gato com orelhas</h1>
-      <p class="lead">Máscara impressa em 3D em PLA preto fosco, leve e com aberturas grandes para os olhos. Feita sob encomenda.</p>
-      <div class="price" id="price"></div>
-      <dl class="specs">
-        <dt>Cor</dt><dd><span class="dot"></span>Preto fosco</dd>
-        <dt>Tamanho</dt><dd>Único · ≈ 12 × 14 × 9 cm</dd>
-        <dt>Material</dt><dd>PLA</dd>
-        <dt>Prazo</dt><dd>2 a 3 dias úteis para produzir</dd>
-      </dl>
+      <h2>Capacete de gato com orelhas</h2>
+      <p class="lead">Leve, preto fosco e com aberturas grandes para os olhos. Seu gato vira o herói da casa em segundos.</p>
+      <div class="pricebox">
+        <div class="price" id="price"></div>
+        <div class="parc">em até 18x no cartão<small>ou Pix e boleto</small></div>
+      </div>
+      <ul class="chips">
+        <li><b>Preto fosco</b></li><li>Tamanho único <b>12 × 14 × 9 cm</b></li><li>PLA</li><li>Pronta em <b>2 a 3 dias úteis</b></li>
+      </ul>
 
       <form id="form" novalidate>
         <h3>Comprar</h3>
@@ -140,36 +196,48 @@ footer a{color:#ffb07a}
         </dl>
         <p class="err" id="err" role="alert"></p>
         <button class="btn" id="mp" type="submit">Pagar com Mercado Pago</button>
-        <p class="note">Cartão em até 18x, Pix ou boleto. Você é levado ao Mercado Pago para pagar com segurança. Assim que o pagamento é aprovado, o pedido entra em produção e você recebe o código de rastreio por e-mail.</p>
+        <p class="safe"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.5 9.5-8 11-4.5-1.5-8-6-8-11V5z" fill="none" stroke="currentColor" stroke-width="2"/></svg>Pagamento seguro pelo Mercado Pago · rastreio por e-mail</p>
       </form>
     </div>
   </div>
 </main>
 
-<section class="band" id="como" style="background:var(--stage)">
+<div class="marq" aria-hidden="true"><div>
+  <span>Impresso em 3D</span><span>Preto fosco</span><span>Até 18x</span><span>Pix e boleto</span><span>Envio para todo o Brasil</span><span>Feito sob encomenda</span>
+  <span>Impresso em 3D</span><span>Preto fosco</span><span>Até 18x</span><span>Pix e boleto</span><span>Envio para todo o Brasil</span><span>Feito sob encomenda</span>
+</div></div>
+
+<section class="band" id="como">
   <div class="wrap">
-    <h2>Como funciona a compra</h2>
-    <div class="how">
-      <div><b>1</b>Coloque o CEP, o endereço e seus dados. O frete é calculado na hora.</div>
-      <div><b>2</b>Pague pelo Mercado Pago: cartão em até 18x, Pix ou boleto.</div>
-      <div><b>3</b>A máscara é impressa, conferida e enviada. Você recebe o código de rastreio.</div>
-    </div>
+    <div class="sec-h"><h2>Do clique à sua porta.</h2><span class="kicker">Sem precisar combinar nada</span></div>
+    <ol class="how">
+      <li><h3>Você pede</h3><p>Coloca o CEP, o endereço e seus dados. O frete aparece na hora.</p></li>
+      <li><h3>Você paga</h3><p>Pelo Mercado Pago: cartão em até 18x, Pix ou boleto.</p></li>
+      <li><h3>A gente imprime e envia</h3><p>A máscara é impressa, conferida e postada nos Correios. O rastreio chega no seu e-mail.</p></li>
+    </ol>
   </div>
 </section>
 
 <section class="band" id="duvidas">
-  <div class="wrap faq">
-    <h2>Dúvidas</h2>
-    <details open><summary>Serve no meu gato?</summary><p>É um tamanho único, com abertura interna para gatos adultos de porte médio. Se o seu gato for muito pequeno ou muito grande, chame no WhatsApp antes de comprar.</p></details>
-    <details><summary>É seguro?</summary><p>A peça é leve e tem as bordas lixadas. Use só por alguns minutos, para fotos e brincadeiras, sempre com alguém olhando. Se o gato estranhar, tire na hora.</p></details>
-    <details><summary>Quanto é o frete?</summary><p>É calculado pelo seu estado assim que você digita o CEP: R$ 18 no RJ, R$ 25 em SP, MG e ES, R$ 32 no Sul e Centro-Oeste e R$ 40 no Norte e Nordeste. Envio pelos Correios.</p></details>
+  <div class="wrap faqgrid">
+    <div class="side"><h2>Dúvidas</h2><p>Não achou o que queria? Chame no WhatsApp.</p></div>
+    <div>
+      <details open><summary>Serve no meu gato?</summary><p>É um tamanho único, com abertura interna para gatos adultos de porte médio. Se o seu gato for muito pequeno ou muito grande, chame no WhatsApp antes de comprar.</p></details>
+      <details><summary>É seguro?</summary><p>A peça é leve e tem as bordas lixadas. Use só por alguns minutos, para fotos e brincadeiras, sempre com alguém olhando. Se o gato estranhar, tire na hora.</p></details>
+      <details><summary>Quanto é o frete?</summary><p>É calculado pelo seu estado assim que você digita o CEP: R$ 18 no RJ, R$ 25 em SP, MG e ES, R$ 32 no Sul e Centro-Oeste e R$ 40 no Norte e Nordeste. Envio pelos Correios.</p></details>
+      <details><summary>Quando chega?</summary><p>A máscara fica pronta em 2 a 3 dias úteis. Depois disso, o prazo é o dos Correios para a sua região, e você acompanha pelo código de rastreio.</p></details>
+    </div>
   </div>
 </section>
 
 <footer class="band" id="contato">
   <div class="wrap">
-    <div><h3 style="color:#fff">Gato Mascarado</h3><p>Impressão 3D sob encomenda.</p></div>
-    <div><h3 style="color:#fff">Contato</h3><p>WhatsApp: <span id="numTxt"></span><br><a id="zap2" href="#">Chamar no WhatsApp</a></p></div>
+    <div class="foot">
+      <div class="disp big">Gato<br><span>Mascarado.</span></div>
+      <div><h3>Contato</h3><p>WhatsApp <span id="numTxt"></span></p><a class="zap" id="zap2" href="#">Chamar no WhatsApp</a></div>
+      <div><h3>Loja</h3><p>Impressão 3D sob encomenda<br>Rio de Janeiro · envio para todo o Brasil</p></div>
+    </div>
+    <p class="copy">© Gato Mascarado</p>
   </div>
 </footer>
 
@@ -242,54 +310,70 @@ $('#form').addEventListener('submit', async e => {
 $('#numTxt').textContent = LOJA.zap.replace(/^55(\d{2})(\d{5})(\d{4})$/, '($1) $2-$3');
 $('#zap2').href = `https://wa.me/${LOJA.zap}`;
 
+
 /* ---- visualizador 3D ---- */
 const stage = $('#stage');
 let spinning = !matchMedia('(prefers-reduced-motion: reduce)').matches;
-$('#spin').setAttribute('aria-pressed', spinning);
-$('#spin').textContent = spinning ? 'Pausar giro' : 'Girar';
+const setSpin = v => { spinning = v; $('#spin').textContent = v ? 'Pausar giro' : 'Girar'; $('#spin').setAttribute('aria-pressed', v); };
+setSpin(spinning);
 if (!window.THREE || !THREE.OrbitControls) { $('#loadTxt').textContent = 'Não foi possível carregar o 3D.'; }
 else {
   const renderer = new THREE.WebGLRenderer({antialias:true, alpha:true});
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-  
+  renderer.outputEncoding = THREE.sRGBEncoding;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.15;
   stage.prepend(renderer.domElement);
   const scene = new THREE.Scene();
-  const cam = new THREE.PerspectiveCamera(32, 1, 1, 2000);
-  scene.add(new THREE.HemisphereLight(0xfff4ec, 0x40363a, 0.35));
-  const key = new THREE.DirectionalLight(0xffffff, 1.1); key.position.set(150, 220, 200); scene.add(key);
-  const rim = new THREE.DirectionalLight(0xffc9a0, 0.8); rim.position.set(-200, 80, -180); scene.add(rim);
+  const cam = new THREE.PerspectiveCamera(30, 1, 1, 3000);
+  // luz de estúdio: chave quente, recorte âmbar atrás, preenchimento frio fraco
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x1a1418, 0.35));
+  const key = new THREE.DirectionalLight(0xfff1e0, 1.8); key.position.set(160, 240, 220); scene.add(key);
+  const rim = new THREE.DirectionalLight(0xffa02a, 2.2); rim.position.set(-220, 120, -200); scene.add(rim);
+  const rim2 = new THREE.DirectionalLight(0xffb84d, 1.0); rim2.position.set(240, 40, -160); scene.add(rim2);
+  const fill = new THREE.DirectionalLight(0x9fb4ff, 0.35); fill.position.set(-200, -60, 200); scene.add(fill);
   const controls = new THREE.OrbitControls(cam, renderer.domElement);
   controls.enableDamping = true; controls.enablePan = false; controls.minDistance = 160; controls.maxDistance = 600;
   const holder = new THREE.Group(); scene.add(holder);
   const size = () => { const w = stage.clientWidth, h = stage.clientHeight; renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); };
-  const ro = new ResizeObserver(size); ro.observe(stage); size();
-  controls.addEventListener('start', () => { if (spinning) { spinning = false; $('#spin').textContent = 'Girar'; $('#spin').setAttribute('aria-pressed', 'false'); } });
-  $('#spin').addEventListener('click', () => { spinning = !spinning; $('#spin').textContent = spinning ? 'Pausar giro' : 'Girar'; $('#spin').setAttribute('aria-pressed', spinning); });
+  new ResizeObserver(size).observe(stage); size();
+  controls.addEventListener('start', () => { if (spinning) setSpin(false); });
+  $('#spin').addEventListener('click', () => setSpin(!spinning));
 
   (async () => {
     try {
-      const r = await fetch('mascara.json');
+      const r = await fetch('mascara.bin');
       if (!r.ok) throw new Error(r.status);
-      const len = 1344514;
-      const rd = r.body.getReader(); const parts = []; let got = 0;
-      for (;;) { const {done, value} = await rd.read(); if (done) break; parts.push(value); got += value.length; $('#bar').style.width = Math.min(100, got / len * 100) + '%'; $('#loadTxt').textContent = `Carregando modelo 3D… ${(got/1048576).toFixed(1)} MB`; }
-      const data = JSON.parse(await new Blob(parts).text());
-      const dec = s => { const b = atob(s), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u.buffer; };
+      const len = +r.headers.get('content-length') || 2850896;
+      const rd = r.body.getReader(); const buf = new Uint8Array(len); let got = 0;
+      for (;;) {
+        const {done, value} = await rd.read(); if (done) break;
+        if (got + value.length <= len) buf.set(value, got);
+        got += value.length;
+        $('#bar').style.width = Math.min(100, got / len * 100) + '%';
+        $('#loadTxt').textContent = `Carregando modelo 3D… ${Math.min(100, Math.round(got / len * 100))}%`;
+      }
+      const ab = buf.buffer, dv = new DataView(ab);
+      const nv = dv.getUint32(0, true), nt = dv.getUint32(4, true);
+      const mn = new Float32Array(ab, 8, 3), sc = new Float32Array(ab, 20, 3);
+      const q = new Uint16Array(ab, 32, nv * 3);
+      const pos = new Float32Array(nv * 3);
+      for (let i = 0; i < nv * 3; i++) pos[i] = mn[i % 3] + q[i] * sc[i % 3];
+      const idx = new Uint32Array(ab.slice(32 + nv * 6, 32 + nv * 6 + nt * 12));
       const geo = new THREE.BufferGeometry();
-      geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(dec(data.p)), 3));
-      geo.setIndex(new THREE.BufferAttribute(new Uint32Array(dec(data.i)), 1));
+      geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+      geo.setIndex(new THREE.BufferAttribute(idx, 1));
       geo.rotateX(-Math.PI / 2);
       geo.computeBoundingBox(); const c = new THREE.Vector3(); geo.boundingBox.getCenter(c); geo.translate(-c.x, -c.y, -c.z);
       geo.computeVertexNormals();
-      const mat = new THREE.MeshStandardMaterial({color:0x2a272e, roughness:0.55, metalness:0.05, side:THREE.DoubleSide});
+      const mat = new THREE.MeshPhysicalMaterial({color:new THREE.Color(0x141216).convertSRGBToLinear(), roughness:0.58, metalness:0, clearcoat:0.2, clearcoatRoughness:0.55, side:THREE.DoubleSide});
       const mesh = new THREE.Mesh(geo, mat); holder.add(mesh);
       holder.rotation.y = Math.PI;
       geo.computeBoundingSphere(); const R = geo.boundingSphere.radius;
-      cam.position.set(R * 0.5, R * 0.6, R * 3.9); controls.target.set(0, 0, 0); controls.update();
+      cam.position.set(R * 0.6, R * 0.55, R * 3.7); controls.target.set(0, 0, 0); controls.update();
       $('#load').remove();
-    } catch (e) { $('#loadTxt').textContent = 'Não foi possível carregar o 3D.'; }
+    } catch (e) { console.error(e); $('#loadTxt').textContent = 'Não foi possível carregar o 3D.'; }
   })();
-  const loop = () => { if (spinning) holder.rotation.y += 0.008; controls.update(); renderer.render(scene, cam); requestAnimationFrame(loop); };
+  const loop = () => { if (spinning) holder.rotation.y += 0.006; controls.update(); renderer.render(scene, cam); requestAnimationFrame(loop); };
   loop();
 }
 }
