@@ -64,7 +64,7 @@ nav{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:8px 20px;ali
 .price{font:800 clamp(46px,5.5vw,64px)/.9 "Bricolage Grotesque",sans-serif;letter-spacing:-.04em;white-space:nowrap}
 .parc{font-weight:700;color:var(--eye);text-align:right;line-height:1.3}
 .parc small{display:block;color:var(--dim);font-weight:600}
-.lim{margin:14px 0 0;padding:10px 14px;border-radius:14px;background:rgba(255,179,26,.1);border:1px solid rgba(255,179,26,.35);color:var(--eye);font-weight:600}.lim b{font-weight:800}
+.lim{margin:14px 0 0;padding:10px 14px;border-radius:14px;background:rgba(255,179,26,.1);border:1px solid rgba(255,179,26,.35);color:var(--eye);font-weight:600}.lim b{font-weight:800}.limtop{display:flex;justify-content:space-between;gap:6px 12px;flex-wrap:wrap}.rest{color:var(--ink);font-weight:700}.rest{font:700 15px Manrope,sans-serif}.rest b{color:var(--eye);font:800 22px 'Bricolage Grotesque',sans-serif;letter-spacing:-.02em}.limtop{align-items:center}.limbar{height:6px;border-radius:3px;background:rgba(255,179,26,.15);margin-top:10px;overflow:hidden}.limbar i{display:block;height:100%;width:0;background:var(--eye);border-radius:3px;transition:width .8s}.lim.out{background:rgba(255,90,60,.1);border-color:rgba(255,90,60,.4)}.lim.out .rest b{color:#ff8a5c}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px;padding:0;list-style:none}
 .chips li{font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px;background:#221c24;border:1px solid var(--line);color:var(--soft)}
 .chips li b{color:var(--ink)}
@@ -164,7 +164,7 @@ footer{border-top:1px solid var(--line);background:#09080a}
         <div class="price" id="price"></div>
         <div class="parc">em até 18x no cartão<small>ou Pix e boleto</small></div>
       </div>
-      <p class="lim"><b>Edição limitada:</b> só 100 unidades serão produzidas.</p>
+      <div class="lim" id="lim"><div class="limtop"><span><b>Edição limitada</b> de 100 unidades</span><span class="rest" id="rest"><b id="restN">…</b>/100 disponíveis</span></div><div class="limbar"><i id="limBar"></i></div></div>
       <ul class="chips">
         <li><b>Preto fosco</b></li><li>Tamanho único <b>12 × 14 × 9 cm</b></li><li>PLA</li><li>Pronta em <b>2 a 3 dias úteis</b></li>
       </ul>
@@ -264,7 +264,19 @@ function upd(){
   $('#sReg').textContent = $('#uf').value ? `(${$('#uf').value})` : '';
   $('#tot').textContent = brl(LOJA.preco * q + (f || 0));
 }
-$('#mais').addEventListener('click', () => { q = Math.min(10, q + 1); upd(); });
+let maxQ = 10;
+$('#mais').addEventListener('click', () => { q = Math.min(maxQ, q + 1); upd(); });
+function estoque(n){
+  if (n == null) { $('#rest').textContent = 'Edição numerada'; return; }
+  $('#restN').textContent = n;
+  $('#limBar').style.width = (100 - n) + '%';
+  maxQ = Math.max(1, Math.min(10, n)); if (q > maxQ) { q = maxQ; upd(); }
+  if (n <= 0) {
+    $('#lim').classList.add('out'); $('#rest').innerHTML = '<b>Esgotado</b>';
+    $('#mp').disabled = true; $('#mp').textContent = 'Esgotado';
+  }
+}
+fetch('/api/estoque').then(r => r.json()).then(j => estoque(j.restantes)).catch(() => estoque(null));
 $('#menos').addEventListener('click', () => { q = Math.max(1, q - 1); upd(); });
 let lastCep = '';
 $('#cep').addEventListener('input', async e => {
@@ -303,6 +315,7 @@ $('#form').addEventListener('submit', async e => {
     const r = await fetch('/api/checkout', { method: 'POST', headers: {'Content-Type': 'application/json'},
       body: JSON.stringify({ q, cep: v('cep'), rua: v('rua'), num: v('num'), comp: v('comp'), bairro: v('bairro'), cidade: v('cidade'), uf: v('uf'), nome: v('nome'), email: v('email'), tel: v('tel') }) });
     const j = await r.json();
+    if (r.status === 409) { estoque(j.restantes); b.disabled = j.restantes <= 0; b.textContent = j.restantes <= 0 ? 'Esgotado' : 'Pagar com Mercado Pago'; $('#err').textContent = j.restantes <= 0 ? 'Esgotou! Todas as 100 unidades foram vendidas.' : `Só restam ${j.restantes}. Diminua a quantidade.`; return; }
     if (!r.ok || !j.url) throw new Error(j.error || 'erro');
     location.href = j.url;
   } catch (err) {

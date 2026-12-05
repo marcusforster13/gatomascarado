@@ -1,6 +1,7 @@
 // Cria o pagamento no Mercado Pago (Checkout Pro via API de Orders) com produto + frete.
 // Precisa da variável de ambiente MP_ACCESS_TOKEN na Vercel (Access Token de produção do Mercado Pago).
 
+const { restantes } = require('./_estoque');
 const PRECO = 49.90;
 const PRODUTO = 'Capacete de gato com orelhas (PLA preto fosco)';
 const FRETE = { RJ: 18, SP: 25, MG: 25, ES: 25, PR: 32, SC: 32, RS: 32, MS: 32, MT: 32, GO: 32, DF: 32 };
@@ -26,6 +27,13 @@ module.exports = async (req, res) => {
   if (!UFS.includes(uf) || cep.length !== 8 || tel.length < 10 || !d.nome || !d.rua || !d.num || !d.bairro || !d.cidade || !/^\S+@\S+\.\S+$/.test(d.email)) {
     return res.status(400).json({ error: 'Dados incompletos' });
   }
+
+  // edição limitada: não deixa vender mais do que o que resta
+  try {
+    const sobra = await restantes(token);
+    if (sobra <= 0) return res.status(409).json({ error: 'Esgotado', restantes: 0 });
+    if (q > sobra) return res.status(409).json({ error: `Só restam ${sobra}`, restantes: sobra });
+  } catch (e) { console.error('estoque', e); }
 
   const frete = FRETE[uf] ?? 40;
   const cepFmt = cep.slice(0, 5) + '-' + cep.slice(5);
