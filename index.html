@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loja Gato Mascarado</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday shop: one product, buy it in a minute
+   IDEA a product page where the printed piece itself turns on a stand
+   PICTURE the real STL of the mask, rotating, drag to turn
+   COLOUR warm white ground, matte black piece and buttons, orange accent
+   TYPE Fredoka display + Nunito text
+   LAYOUT laptop: 3D viewer left (wide), buy panel right; phone: title, viewer, buy panel */
+:root{color-scheme:light dark;--bg:light-dark(#fbf7f4,#141214);--stage:light-dark(#efe7e1,#221d22);--ink:light-dark(#18141a,#f6efea);--soft:light-dark(#5e5458,#c4b8b6);--card:light-dark(#ffffff,#1d191d);--line:light-dark(#e6dad2,#3a3238);--pla:light-dark(#151316,#f6efea);--on:light-dark(#fff,#151316);--acc:light-dark(#d4520c,#ff9a52);--ok:light-dark(#1f7a44,#5fd08f)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,4.4vw,48px);font-weight:700}
+h2{font-size:clamp(26px,3.4vw,36px);font-weight:600}
+h3{font-size:20px;font-weight:600}
+a{color:inherit}
+nav{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between;padding:14px max(5vw,16px);border-bottom:1px solid var(--line)}
+.logo{font:700 22px Fredoka,sans-serif;text-decoration:none}
+.links{display:flex;flex-wrap:wrap;gap:4px 18px}
+.links a{text-decoration:none;font-weight:600;padding:8px 0}
+.links a:hover{color:var(--acc)}
+.band{padding-block:clamp(24px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.main{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,3vw,40px);align-items:start}
+.stage{position:relative;background:radial-gradient(circle at 50% 40%,color-mix(in srgb,var(--stage) 60%,var(--bg)),var(--stage));border-radius:24px;aspect-ratio:1/1;max-height:720px;width:100%;overflow:hidden;touch-action:none;cursor:grab}
+.stage:active{cursor:grabbing}
+.stage canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block}
+.load{position:absolute;inset:0;display:grid;place-content:center;gap:10px;text-align:center;color:var(--soft);font-weight:700}
+.load .track{width:200px;height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.load .track i{display:block;height:100%;width:0;background:var(--acc)}
+.hint{position:absolute;left:16px;bottom:14px;font-size:13px;color:var(--soft);background:color-mix(in srgb,var(--bg) 80%,transparent);padding:4px 10px;border-radius:999px}
+.spin{position:absolute;right:12px;bottom:10px;min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 14px Nunito,sans-serif;cursor:pointer}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,3vw,32px)}
+.price{font:700 clamp(36px,5vw,48px) Fredoka,sans-serif;white-space:nowrap;margin:14px 0 4px}
+.lead{color:var(--soft);margin:12px 0 0}
+.specs{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;margin:18px 0;padding:14px 0;border-block:1px solid var(--line)}
+.specs dt{color:var(--soft)}
+.specs dd{margin:0;font-weight:700}
+.dot{display:inline-block;width:14px;height:14px;border-radius:50%;background:#151316;border:1px solid #888;vertical-align:-2px;margin-right:6px}
+label{display:block;font-weight:700;margin:14px 0 6px}
+input,select{width:100%;font:16px Nunito,sans-serif;padding:11px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{width:44px;height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:700 20px Fredoka,sans-serif;cursor:pointer}
+.qty output{min-width:2ch;text-align:center;font:600 22px Fredoka,sans-serif}
+.total{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:18px}
+.total b{font:700 30px Fredoka,sans-serif;white-space:nowrap}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:52px;margin-top:14px;padding:12px 20px;border-radius:999px;background:var(--pla);color:var(--on);font:800 17px Nunito,sans-serif;text-decoration:none;border:0;cursor:pointer}
+.btn:hover{background:var(--acc);color:#fff}
+.btn.alt{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+#mp{background:#009ee3;color:#fff}
+#mp:hover{background:#007eb5}
+.or{display:flex;align-items:center;gap:12px;color:var(--soft);font-weight:700;margin:22px 0 4px}
+.or::before,.or::after{content:"";flex:1;border-top:1px solid var(--line)}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.err{color:var(--acc);font-weight:700;font-size:14px;min-height:1.4em;margin:8px 0 0}
+.pay{display:none}
+.pay.on{display:block}
+.steps{margin:14px 0;padding-left:1.3em}
+.steps li{margin:8px 0}
+.pix{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:var(--bg);border:1.5px dashed var(--line);border-radius:14px;padding:12px}
+.pix code{flex:1 1 12em;font:700 17px/1.3 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+.pix button{min-height:44px;padding:8px 16px;border-radius:999px;border:0;background:var(--pla);color:var(--on);font:800 15px Nunito,sans-serif;cursor:pointer}
+.okmsg{color:var(--ok);font-weight:800}
+.note{font-size:13px;color:var(--soft);margin-top:10px}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
+.how div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.how b{display:block;font:700 32px Fredoka,sans-serif;color:var(--acc)}
+details{border-bottom:1px solid var(--line);padding:14px 0}
+summary{font-weight:800;cursor:pointer}
+.faq{max-width:760px}
+footer{background:#151316;color:#efe6e1}
+footer .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:24px}
+footer a{color:#ffb07a}
+@media(max-width:860px){.main{grid-template-columns:minmax(0,1fr)}.stage{aspect-ratio:4/3}.how{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.row{grid-template-columns:minmax(0,1fr)}.stage{aspect-ratio:1/1}}
+</style>
+</head>
+<body>
+<nav aria-label="Principal">
+  <a class="logo" href="#comprar">Gato Mascarado</a>
+  <div class="links"><a href="#comprar">Comprar</a><a href="#como">Como funciona</a><a href="#duvidas">Dúvidas</a><a href="#contato">Contato</a></div>
+</nav>
+
+<main class="band" id="comprar">
+  <div class="wrap main">
+    <div>
+      <div class="stage" id="stage" aria-label="Modelo 3D da máscara girando. Arraste para girar.">
+        <div class="load" id="load"><span id="loadTxt">Carregando modelo 3D…</span><span class="track"><i id="bar"></i></span></div>
+        <span class="hint">Arraste para girar · role para aproximar</span>
+        <button class="spin" id="spin" type="button" aria-pressed="true">Pausar giro</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h1>Capacete de gato com orelhas</h1>
+      <p class="lead">Máscara impressa em 3D em PLA preto fosco, leve e com aberturas grandes para os olhos. Feita sob encomenda.</p>
+      <div class="price" id="price"></div>
+      <dl class="specs">
+        <dt>Cor</dt><dd><span class="dot"></span>Preto fosco</dd>
+        <dt>Tamanho</dt><dd>Único · ≈ 12 × 14 × 9 cm</dd>
+        <dt>Material</dt><dd>PLA</dd>
+        <dt>Prazo</dt><dd>2 a 3 dias úteis para produzir</dd>
+      </dl>
+
+      <a class="btn" id="mp" href="https://mpago.la/1T9ya9g" target="_blank" rel="noopener">Comprar com cartão em até 18x</a>
+      <p class="note">Pagamento seguro pelo Mercado Pago: cartão, Pix ou boleto, 1 unidade por pagamento. Depois de pagar, <a id="zapMp" href="#">mande seu nome e CEP no WhatsApp</a> para combinarmos a entrega.</p>
+      <p class="or"><span>ou pague direto no Pix</span></p>
+
+      <form id="form" novalidate>
+        <div class="row">
+          <div><label for="nome">Seu nome</label><input id="nome" autocomplete="name" placeholder="Ex.: Ana Souza"></div>
+          <div><label>Quantidade</label><div class="qty"><button type="button" id="menos" aria-label="Menos um">−</button><output id="q">1</output><button type="button" id="mais" aria-label="Mais um">+</button></div></div>
+        </div>
+        <div class="row">
+          <div><label for="cep">CEP</label><input id="cep" inputmode="numeric" autocomplete="postal-code" placeholder="00000-000"></div>
+          <div><label for="ent">Entrega</label><select id="ent"><option>Envio pelos Correios</option><option>Retirar com o vendedor</option></select></div>
+        </div>
+        <div class="total"><span>Total <small id="fr">(frete à parte)</small></span><b id="tot"></b></div>
+        <p class="err" id="err" role="alert"></p>
+        <button class="btn" type="submit">Comprar com Pix</button>
+      </form>
+
+      <div class="pay" id="pay" aria-live="polite">
+        <h3 style="margin-top:20px">Pedido pronto! Falta só pagar</h3>
+        <ol class="steps">
+          <li>Pague <b id="payTot"></b> por Pix, com a chave abaixo.</li>
+          <li>Toque em “Enviar pedido e comprovante” e mande o comprovante na conversa.</li>
+          <li>Confirmamos o pagamento, combinamos o frete e começamos a imprimir.</li>
+        </ol>
+        <div class="pix"><code id="pixKey"></code><button type="button" id="copy">Copiar chave</button></div>
+        <p class="note" id="pixName"></p>
+        <p class="okmsg" id="copied" aria-live="polite"></p>
+        <a class="btn" id="zap" href="#">Enviar pedido e comprovante no WhatsApp</a>
+        <button class="btn alt" type="button" id="back">Voltar e mudar o pedido</button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<section class="band" id="como" style="background:var(--stage)">
+  <div class="wrap">
+    <h2>Como funciona a compra</h2>
+    <div class="how">
+      <div><b>1</b>Pague no cartão em até 18x pelo Mercado Pago, ou monte o pedido e pague direto no Pix.</div>
+      <div><b>2</b>Mande seu nome e CEP (ou o comprovante do Pix) no WhatsApp para combinarmos o frete.</div>
+      <div><b>3</b>A máscara é impressa, conferida e enviada. Você recebe o código de rastreio.</div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="duvidas">
+  <div class="wrap faq">
+    <h2>Dúvidas</h2>
+    <details open><summary>Serve no meu gato?</summary><p>É um tamanho único, com abertura interna para gatos adultos de porte médio. Se o seu gato for muito pequeno ou muito grande, chame no WhatsApp antes de comprar.</p></details>
+    <details><summary>É seguro?</summary><p>A peça é leve e tem as bordas lixadas. Use só por alguns minutos, para fotos e brincadeiras, sempre com alguém olhando. Se o gato estranhar, tire na hora.</p></details>
+    <details><summary>Quanto é o frete?</summary><p>Depende do seu CEP. Calculamos pelo WhatsApp junto com a confirmação do pagamento.</p></details>
+    <details><summary>Quem criou o modelo?</summary><p>O modelo 3D é do designer arlovski (MakerWorld), vendido aqui com licença comercial. A impressão e o acabamento são nossos.</p></details>
+  </div>
+</section>
+
+<footer class="band" id="contato">
+  <div class="wrap">
+    <div><h3 style="color:#fff">Gato Mascarado</h3><p>Impressão 3D sob encomenda.</p></div>
+    <div><h3 style="color:#fff">Contato</h3><p>WhatsApp: <span id="numTxt"></span><br><a id="zap2" href="#">Chamar no WhatsApp</a></p></div>
+    <div><h3 style="color:#fff">Créditos</h3><p>Modelo 3D: arlovski (MakerWorld), com licença comercial.</p></div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+/* ---- dados da loja: troque aqui ---- */
+const LOJA = {
+  zap: '5521971747120',
+  preco: 49.90,
+  pix: '12094262774', // chave Pix
+  pixNome: ''         // nome que aparece no Pix
+};
+const $ = s => document.querySelector(s);
+const brl = v => v.toLocaleString('pt-BR', {style:'currency', currency:'BRL'});
+let q = 1;
+const total = () => LOJA.preco * q;
+function upd(){ $('#q').textContent = q; $('#tot').textContent = brl(total()); }
+$('#price').textContent = brl(LOJA.preco);
+$('#mais').addEventListener('click', () => { q = Math.min(10, q + 1); upd(); });
+$('#menos').addEventListener('click', () => { q = Math.max(1, q - 1); upd(); });
+$('#cep').addEventListener('input', e => { let d = e.target.value.replace(/\D/g, '').slice(0, 8); e.target.value = d.length > 5 ? d.slice(0,5) + '-' + d.slice(5) : d; });
+$('#ent').addEventListener('change', () => { $('#fr').textContent = $('#ent').selectedIndex ? '(sem frete)' : '(frete à parte)'; });
+upd();
+
+function msg(){
+  const ent = $('#ent').value;
+  return [
+    'Olá! Quero comprar o capacete de gato com orelhas:',
+    `• Quantidade: ${q}`,
+    `• Total: ${brl(total())}${ent.startsWith('Envio') ? ' + frete' : ''}`,
+    `• Nome: ${$('#nome').value.trim()}`,
+    `• CEP: ${$('#cep').value.trim()}`,
+    `• Entrega: ${ent}`,
+    'Vou mandar o comprovante do Pix aqui.'
+  ].join('\n');
+}
+$('#form').addEventListener('submit', e => {
+  e.preventDefault();
+  const nome = $('#nome').value.trim(), cep = $('#cep').value.replace(/\D/g, '');
+  const ret = $('#ent').selectedIndex === 1;
+  if (nome.length < 2) { $('#err').textContent = 'Coloque seu nome.'; $('#nome').focus(); return; }
+  if (!ret && cep.length !== 8) { $('#err').textContent = 'Coloque um CEP com 8 números.'; $('#cep').focus(); return; }
+  $('#err').textContent = '';
+  $('#payTot').textContent = brl(total()) + (ret ? '' : ' + frete (combinado no WhatsApp)');
+  $('#pixKey').textContent = LOJA.pix || 'A chave Pix é enviada no WhatsApp';
+  $('#copy').hidden = !LOJA.pix;
+  $('#pixName').textContent = LOJA.pixNome ? 'Em nome de ' + LOJA.pixNome : '';
+  $('#zap').href = `https://wa.me/${LOJA.zap}?text=${encodeURIComponent(msg())}`;
+  $('#form').style.display = 'none';
+  $('#pay').classList.add('on');
+  $('#pay').scrollIntoView({behavior:'smooth', block:'nearest'});
+});
+$('#back').addEventListener('click', () => { $('#pay').classList.remove('on'); $('#form').style.display = ''; $('#copied').textContent = ''; });
+$('#copy').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(LOJA.pix); $('#copied').textContent = 'Chave copiada!'; }
+  catch { $('#copied').textContent = 'Não deu para copiar: selecione a chave e copie.'; }
+});
+$('#numTxt').textContent = LOJA.zap.replace(/^55(\d{2})(\d{5})(\d{4})$/, '($1) $2-$3');
+$('#zap2').href = `https://wa.me/${LOJA.zap}`;
+$('#zapMp').href = `https://wa.me/${LOJA.zap}?text=${encodeURIComponent('Olá! Paguei o capacete de gato pelo Mercado Pago.\n• Nome: \n• CEP: ')}`;
+
+/* ---- visualizador 3D ---- */
+const stage = $('#stage');
+let spinning = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+$('#spin').setAttribute('aria-pressed', spinning);
+$('#spin').textContent = spinning ? 'Pausar giro' : 'Girar';
+if (!window.THREE || !THREE.OrbitControls) { $('#loadTxt').textContent = 'Não foi possível carregar o 3D.'; }
+else {
+  const renderer = new THREE.WebGLRenderer({antialias:true, alpha:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  
+  stage.prepend(renderer.domElement);
+  const scene = new THREE.Scene();
+  const cam = new THREE.PerspectiveCamera(32, 1, 1, 2000);
+  scene.add(new THREE.HemisphereLight(0xfff4ec, 0x40363a, 0.35));
+  const key = new THREE.DirectionalLight(0xffffff, 1.1); key.position.set(150, 220, 200); scene.add(key);
+  const rim = new THREE.DirectionalLight(0xffc9a0, 0.8); rim.position.set(-200, 80, -180); scene.add(rim);
+  const controls = new THREE.OrbitControls(cam, renderer.domElement);
+  controls.enableDamping = true; controls.enablePan = false; controls.minDistance = 160; controls.maxDistance = 600;
+  const holder = new THREE.Group(); scene.add(holder);
+  const size = () => { const w = stage.clientWidth, h = stage.clientHeight; renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); };
+  const ro = new ResizeObserver(size); ro.observe(stage); size();
+  controls.addEventListener('start', () => { if (spinning) { spinning = false; $('#spin').textContent = 'Girar'; $('#spin').setAttribute('aria-pressed', 'false'); } });
+  $('#spin').addEventListener('click', () => { spinning = !spinning; $('#spin').textContent = spinning ? 'Pausar giro' : 'Girar'; $('#spin').setAttribute('aria-pressed', spinning); });
+
+  (async () => {
+    try {
+      const r = await fetch('mascara.json');
+      if (!r.ok) throw new Error(r.status);
+      const len = 1344514;
+      const rd = r.body.getReader(); const parts = []; let got = 0;
+      for (;;) { const {done, value} = await rd.read(); if (done) break; parts.push(value); got += value.length; $('#bar').style.width = Math.min(100, got / len * 100) + '%'; $('#loadTxt').textContent = `Carregando modelo 3D… ${(got/1048576).toFixed(1)} MB`; }
+      const data = JSON.parse(await new Blob(parts).text());
+      const dec = s => { const b = atob(s), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u.buffer; };
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(dec(data.p)), 3));
+      geo.setIndex(new THREE.BufferAttribute(new Uint32Array(dec(data.i)), 1));
+      geo.rotateX(-Math.PI / 2);
+      geo.computeBoundingBox(); const c = new THREE.Vector3(); geo.boundingBox.getCenter(c); geo.translate(-c.x, -c.y, -c.z);
+      geo.computeVertexNormals();
+      const mat = new THREE.MeshStandardMaterial({color:0x2a272e, roughness:0.55, metalness:0.05, side:THREE.DoubleSide});
+      const mesh = new THREE.Mesh(geo, mat); holder.add(mesh);
+      holder.rotation.y = Math.PI;
+      geo.computeBoundingSphere(); const R = geo.boundingSphere.radius;
+      cam.position.set(R * 0.5, R * 0.6, R * 3.9); controls.target.set(0, 0, 0); controls.update();
+      $('#load').remove();
+    } catch (e) { $('#loadTxt').textContent = 'Não foi possível carregar o 3D.'; }
+  })();
+  const loop = () => { if (spinning) holder.rotation.y += 0.008; controls.update(); renderer.render(scene, cam); requestAnimationFrame(loop); };
+  loop();
+}
+}
+</script>
+</body>
+</html>
